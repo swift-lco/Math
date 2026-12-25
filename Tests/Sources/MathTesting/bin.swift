@@ -1,25 +1,10 @@
 import Math
 import Testing
 
-private enum MathTestingFailure: Error {
-    case failed
-}
-
 @main
 struct MathTestingMain {
-    static func main() async throws {
-        let reporter = PlainTextTestReporter()
-        let result = await TestRunner.run(
-            MathTestSuite.testSuite,
-            sink: reporter
-        )
-        let rendered = await reporter.rendered()
-        if !rendered.isEmpty {
-            print(rendered)
-        }
-        if result.isFailure {
-            throw MathTestingFailure.failed
-        }
+    static func main() async {
+        await TestCLI.run(MathTestSuite.testSuite)
     }
 }
 
